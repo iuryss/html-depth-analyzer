@@ -1,9 +1,13 @@
+import Exceptions.MalformedHtmlException;
+import Exceptions.UrlConnectionException;
+import java.io.IOException;
+
 import java.io.BufferedReader;
 
 
 public class HtmlAnalyzer {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
 
         if(args.length!=1){
             System.out.println("URL connection error");
@@ -14,13 +18,17 @@ public class HtmlAnalyzer {
             BufferedReader br = HtmlReader.fromUrl(args[0]);
 
             HtmlDepthAnalyzer analyzer = new HtmlDepthAnalyzer();
-            AnalysisResult analysis = analyzer.analyze(br);
+            String result = analyzer.analyze(br);
 
-            analysis.showResult();
+            if(result != null){
+                System.out.println(result);
+            }
 
             br.close();
 
-        } catch (Exception e) {
+        } catch (MalformedHtmlException e) {
+            System.out.println("malformed HTML");
+        }  catch (UrlConnectionException | IOException e) {
             System.out.println("URL connection error");
         }
     }

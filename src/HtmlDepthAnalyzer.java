@@ -1,9 +1,12 @@
+import Exceptions.MalformedHtmlException;
+import java.io.IOException;
+
 import java.io.BufferedReader;
 import java.util.Stack;
 
 public class HtmlDepthAnalyzer {
 
-    public AnalysisResult analyze(BufferedReader reader) throws Exception {
+    public String analyze(BufferedReader reader) throws IOException, MalformedHtmlException {
 
         Stack<String> stack = new Stack<>();
 
@@ -11,7 +14,6 @@ public class HtmlDepthAnalyzer {
         int maxDepth = 0;
 
         String answer = null;
-        boolean malformed = false;
 
         String line;
 
@@ -36,16 +38,14 @@ public class HtmlDepthAnalyzer {
             } else if (line.startsWith("</")) {
 
                 if (stack.isEmpty()) {
-                    malformed = true;
-                    break;
+                    throw new MalformedHtmlException("malformed HTML");
                 }
 
                 String tagName = line.substring(2, line.length() - 1);
                 String lastTag = stack.pop();
 
                 if (!lastTag.equals(tagName)) {
-                    malformed = true;
-                    break;
+                    throw new MalformedHtmlException("malformed HTML");
                 }
 
                 currentDepth--;
@@ -60,9 +60,9 @@ public class HtmlDepthAnalyzer {
         }
 
         if (!stack.isEmpty() || currentDepth != 0) {
-            malformed = true;
+            throw new MalformedHtmlException("malformed HTML");
         }
 
-        return new AnalysisResult(malformed, answer);
+        return answer;
     }
 }
