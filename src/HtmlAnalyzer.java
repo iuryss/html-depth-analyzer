@@ -48,6 +48,18 @@ public class HtmlAnalyzer {
 
                     stack.push(tagName);
                     currentDepth++;
+
+                } else if(line.startsWith("</")){
+
+                    String tagName = line.substring(2, line.length()-1);
+                    String lastTagName = stack.pop();
+
+                    if(!lastTagName.equals(tagName)){
+                        malformed = true;
+                        break;
+                    }
+
+                    currentDepth--;
                 }
             }
 
