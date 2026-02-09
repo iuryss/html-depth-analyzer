@@ -1,5 +1,3 @@
-import Exceptions.MalformedHtmlException;
-import Exceptions.UrlConnectionException;
 import java.io.IOException;
 
 import java.io.BufferedReader;
