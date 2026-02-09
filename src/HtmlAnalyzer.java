@@ -42,7 +42,13 @@ public class HtmlAnalyzer {
                     continue;
                 }
 
+                if(line.startsWith("<") && !line.startsWith("</")){
 
+                    String tagName = line.substring(1, line.length()-1);
+
+                    stack.push(tagName);
+                    currentDepth++;
+                }
             }
 
             br.close();
