@@ -1,5 +1,8 @@
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Stack;
 
 public class HtmlAnalyzer {
 
@@ -17,7 +20,19 @@ public class HtmlAnalyzer {
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
 
+            BufferedReader br = new BufferedReader(
+                    new InputStreamReader(connection.getInputStream())
+            );
 
+            Stack<String> stack = new Stack<>();
+
+            int currentDepth = 0;
+            int maxDepth = 0;
+
+            String anwser = null;
+            boolean malformed = false;
+
+            br.close();
         } catch(Exception e){
             System.out.println("URL connection error");
         }
