@@ -32,6 +32,19 @@ public class HtmlAnalyzer {
             String anwser = null;
             boolean malformed = false;
 
+            String line;
+
+            while((line = br.readLine()) != null){
+
+                line = line.trim();
+
+                if(line.isEmpty()){
+                    continue;
+                }
+
+
+            }
+
             br.close();
         } catch(Exception e){
             System.out.println("URL connection error");
