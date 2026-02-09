@@ -51,6 +51,11 @@ public class HtmlAnalyzer {
 
                 } else if(line.startsWith("</")){
 
+                    if(stack.isEmpty()){
+                        malformed = true;
+                        break;
+                    }
+
                     String tagName = line.substring(2, line.length()-1);
                     String lastTagName = stack.pop();
 
@@ -68,10 +73,16 @@ public class HtmlAnalyzer {
                     }
 
                 }
+            }
 
-                if(anwser != null){
-                    System.out.println(anwser);
-                }
+            if(!stack.isEmpty() || currentDepth != 0){
+                malformed = true;
+            }
+
+            if(malformed){
+                System.out.println("malformed HTML");
+            } else if(anwser != null){
+                System.out.println(anwser);
             }
 
             br.close();
