@@ -60,6 +60,17 @@ public class HtmlAnalyzer {
                     }
 
                     currentDepth--;
+                } else {
+
+                    if(currentDepth > maxDepth){
+                        maxDepth = currentDepth;
+                        anwser = line;
+                    }
+
+                }
+
+                if(anwser != null){
+                    System.out.println(anwser);
                 }
             }
 
